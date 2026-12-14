@@ -1,0 +1,27 @@
+[Adblock Plus 2.0]
+! Title: Block Instagram Reels, Explore, and Search
+! Version: 1
+! Expires: 7 days
+!
+! Block direct navigation to Reels, Explore, and Search.
+||instagram.com/reel^$document
+||instagram.com/reels^$document
+||instagram.com/explore^$document
+||instagram.com/search^$document
+!
+! Hide matching links, including profile Reels tabs.
+instagram.com##a:is([href="/reels"],[href="/reels/"],[href="/explore"],[href="/explore/"],[href="/search"],[href="/search/"])
+instagram.com##a[href$="/reels/"]
+!
+! Hide desktop navigation controls that open Search without a route change.
+instagram.com##:is(a,button,[role="button"],[role="link"]):has(svg[aria-label="Search"])
+instagram.com##nav :is(a,button,[role="button"],[role="link"])[aria-label="Search"]
+!
+! Match the sidebar panel by its See all header and Follow controls.
+instagram.com##div:has(> div > a[href^="/explore/people"]):has(> div button)
+!
+! Preserve article dimensions so Instagram's virtualized feed can keep scrolling.
+instagram.com##article span:has-text(/^Suggested for you$/):upward(article):style(visibility: hidden !important)
+instagram.com##article :is(button,[role="button"]):has-text(/^Follow$/):upward(article):style(visibility: hidden !important)
+instagram.com##div:has(h3):has(+ article):not(:has(article)) ~ article:style(visibility: hidden !important)
+instagram.com##div:has(h3):has(+ article):not(:has(article)) h3:style(visibility: hidden !important)
